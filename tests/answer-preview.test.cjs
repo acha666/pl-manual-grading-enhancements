@@ -419,18 +419,33 @@ function filePage(files) {
 
 test("skips a long file preview when another file can be read in full", async () => {
   const { log, scrolls, settle } = filePage([
-    ["project.vlx", 806],
+    ["data.json", 806],
     ["sketch.ino", 52],
     ["notes.txt", 3],
   ]);
   await settle();
   assert.deepEqual(log, [
-    "open project.vlx",
+    "open data.json",
     "open sketch.ino",
-    "close project.vlx",
+    "close data.json",
     "expand sketch.ino",
   ]);
   assert.deepEqual(scrolls, ["sketch.ino"]);
+});
+
+test("never opens project.vlx, even when it is short", async () => {
+  const { log, scrolls, settle } = filePage([
+    ["project.vlx", 344],
+    ["sketch.ino", 52],
+  ]);
+  await settle();
+  assert.deepEqual(log, ["open sketch.ino", "expand sketch.ino"]);
+  assert.deepEqual(scrolls, ["sketch.ino"]);
+
+  const alone = filePage([["project.vlx", 344]]);
+  await alone.settle();
+  assert.deepEqual(alone.log, []);
+  assert.deepEqual(alone.scrolls, [undefined]);
 });
 
 test("keeps the first long file collapsed in place when no file is short", async () => {

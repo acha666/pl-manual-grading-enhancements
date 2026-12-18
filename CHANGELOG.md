@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Open latest answer preview** skips specified files, including `project.vlx`, when choosing which preview to open.
+
 ## 3.3.5
 
 - **Open latest answer preview** now scrolls to answers without file uploads.

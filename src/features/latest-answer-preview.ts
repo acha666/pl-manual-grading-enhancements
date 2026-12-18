@@ -1,4 +1,8 @@
-import { LONG_PREVIEW_LINES, SELECTORS } from "../core/config.js";
+import {
+  LONG_PREVIEW_LINES,
+  SELECTORS,
+  SKIPPED_PREVIEW_FILES,
+} from "../core/config.js";
 import { lineCount } from "../core/dom.js";
 import type { Lifecycle } from "../core/types.js";
 
@@ -146,9 +150,13 @@ export class LatestAnswerPreview implements Lifecycle {
         ...latest.querySelectorAll<HTMLElement>(
           `${SELECTORS.submissionBody} ${SELECTORS.filePreviewItem}`,
         ),
-      ].filter((item) => toggleOf(item));
+      ].filter(
+        (item) =>
+          toggleOf(item) &&
+          !SKIPPED_PREVIEW_FILES.includes(item.dataset.file ?? ""),
+      );
 
-      // Answers without files scroll to the submission itself.
+      // Answers without (other) files scroll to the submission itself.
       let target = latest;
       if (items.length) {
         // Load previews in order until one can be read in full.

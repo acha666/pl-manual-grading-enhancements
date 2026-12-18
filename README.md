@@ -76,6 +76,9 @@ preview longer than 500 lines is not expanded; when the answer has other files,
 it is closed again and the next readable file is used instead. If every file is
 that long, the first one stays open at its normal preview height.
 
+Specified files, including `project.vlx` (a Velxio workspace snapshot), are
+never opened; the next file is used instead.
+
 ### Color rubric scores
 
 Enabled by default. Score fractions in rubric items and selected criterion headings
