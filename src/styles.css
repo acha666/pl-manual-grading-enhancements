@@ -71,6 +71,26 @@
   padding: 0.35rem 0.45rem;
 }
 
+/* PrairieLearn removes paragraph margins in rubric item text. Space paragraphs
+   and set the grader-only note apart from the student-visible explanation. */
+.js-selectable-rubric-item-label
+  :is(
+    [data-testid="rubric-item-explanation"],
+    [data-testid="rubric-item-grader-note"]
+  )
+  p
+  + p {
+  margin-top: 0.4rem;
+}
+
+.js-selectable-rubric-item-label
+  [data-testid="rubric-item-explanation"]:has(> *)
+  + [data-testid="rubric-item-grader-note"]:has(> *) {
+  border-top: 1px dashed var(--bs-border-color, #dee2e6);
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+}
+
 .plmge-error {
   margin: 0.5rem 0;
   padding: 0.5rem 0.75rem;

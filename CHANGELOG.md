@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.7
+
+- Rubric item text is easier to read: paragraphs are spaced, and a dashed line separates grader notes from the explanation.
+
 ## 3.3.6
 
 - **Open latest answer preview** skips specified files, including `project.vlx`, when choosing which preview to open.
