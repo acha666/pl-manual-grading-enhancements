@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.6
 
 - **Open latest answer preview** skips specified files, including `project.vlx`, when choosing which preview to open.
 
