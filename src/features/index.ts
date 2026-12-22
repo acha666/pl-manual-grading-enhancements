@@ -8,6 +8,7 @@ import type { Contract } from "../core/contract.js";
 import { FeatureRuntime } from "../core/runtime.js";
 import type { SettingName } from "../core/settings.js";
 import { RubricGroups } from "./rubric-groups.js";
+import { NativeGroupsNotice } from "./native-groups-notice.js";
 import { ShortcutManager } from "./shortcuts.js";
 import { FeedbackAttribution } from "./attribution.js";
 import { ViewOptions } from "./view-options.js";
@@ -55,6 +56,11 @@ export function startFeatures(contract: Contract, report: Report) {
         appendAttribution,
       ),
     true,
+  );
+
+  runtime.mount(
+    "Native rubric groups notice",
+    () => new NativeGroupsNotice(contract),
   );
 
   if (rubric) {

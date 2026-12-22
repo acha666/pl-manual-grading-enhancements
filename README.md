@@ -35,6 +35,11 @@ Grouped criteria have these rules:
 - Rubric item IDs and PrairieLearn's rubric data model are unchanged.
 - Validation is client-side workflow protection; it is not server-side validation.
 
+If a rubric uses PrairieLearn's own rubric groups, bracketed prefixes are not
+grouped or validated, and digit shortcuts keep PrairieLearn's assignments. A
+notice appears when such a rubric still contains prefixes. Use one kind of
+grouping per rubric.
+
 ## Grading availability
 
 Grade submission is disabled while the assessment instance is open or less than

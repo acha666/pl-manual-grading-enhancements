@@ -15,6 +15,7 @@ export const SELECTORS = Object.freeze({
     '.js-hydrated-component[data-component="InstanceQuestionGradingPanel"]',
   rubricItem: "input.js-selectable-rubric-item",
   rubricLabel: "label.js-selectable-rubric-item-label",
+  nativeRubricGroup: '[data-testid="rubric-group"]',
   score: '[data-testid="rubric-item-points"]',
   description: '[data-testid="rubric-item-description"]',
   feedback: 'textarea[name="submission_note"]',

@@ -95,7 +95,11 @@ export function buildContract() {
   ];
   const ids = new Set<string>();
   const items = inputs.map((input, index) => readRubricItem(input, index, ids));
-  const groupedItems = items.filter((item) => item.groupName);
+  const prefixedItems = items.filter((item) => item.groupName);
+  // PrairieLearn's own rubric groups nest rows and apply their own selection
+  // rules. Leave such rubrics alone instead of layering criteria over them.
+  const hasNativeGroups = !!form.querySelector(SELECTORS.nativeRubricGroup);
+  const groupedItems = hasNativeGroups ? [] : prefixedItems;
 
   if (groupedItems.length > 0) {
     const rubricParents = new Set(
@@ -117,6 +121,7 @@ export function buildContract() {
     gradingPanel,
     items,
     groupedItems,
+    hasIgnoredPrefixes: hasNativeGroups && prefixedItems.length > 0,
     gradeButtons,
   };
 }

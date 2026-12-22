@@ -4,6 +4,7 @@
 
 - Add **Alert when latest is not best**: a dialog tells the grader when an earlier submission has a higher auto-grading score than the latest one, with a button to open it. Enabled by default.
 - **Highlight C/Arduino code previews** now also highlights older submissions, which PrairieLearn loads when they are expanded.
+- Rubrics that use PrairieLearn's own rubric groups no longer disable grading. Bracketed criteria are turned off for them, with a notice; other enhancements keep working.
 
 ## 3.3.7
 
