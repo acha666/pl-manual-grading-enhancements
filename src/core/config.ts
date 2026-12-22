@@ -24,6 +24,7 @@ export const SELECTORS = Object.freeze({
   assessmentAlert: '#content .alert[role="alert"]',
   nextAction:
     'button[type="submit"][name="__action"][value="next_instance_question"]',
+  questionContainer: ".question-container",
   submissionBlock: '[data-testid="submission-block"]',
   submissionBody: ".js-submission-body",
   submissionStatus: '[data-testid="submission-status"]',

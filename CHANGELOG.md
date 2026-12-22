@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add **Alert when latest is not best**: a dialog tells the grader when an earlier submission has a higher auto-grading score than the latest one, with a button to open it. Enabled by default.
+- **Highlight C/Arduino code previews** now also highlights older submissions, which PrairieLearn loads when they are expanded.
 
 ## 3.3.7
 

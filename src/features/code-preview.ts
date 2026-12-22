@@ -46,35 +46,53 @@ export class CodePreview implements Lifecycle {
     if (!enabled) return;
     this.enabled = true;
     try {
-      document
-        .querySelectorAll<HTMLElement>(SELECTORS.submissionBlock)
-        .forEach((block) => {
-          const observer = new MutationObserver(() => {
-            observer.disconnect();
-            try {
-              this.highlight(block);
-              observe();
-            } catch (error) {
-              this.stop();
-              this.onError(error);
-            }
-          });
-          const observe = () =>
-            observer.observe(block, {
-              childList: true,
-              subtree: true,
-              characterData: true,
-              attributes: true,
-              attributeFilter: ["class"],
-            });
-          this.observers.push(observer);
-          this.highlight(block);
-          observe();
+      // PrairieLearn renders older submissions on demand and replaces their
+      // whole panel. Watch the surrounding container, not individual blocks.
+      const containers = new Set(
+        [
+          ...document.querySelectorAll<HTMLElement>(SELECTORS.submissionBlock),
+        ].map(
+          (block) =>
+            block.closest<HTMLElement>(SELECTORS.questionContainer) ??
+            document.body,
+        ),
+      );
+      for (const container of containers) {
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          try {
+            this.highlightAll(container);
+            observe();
+          } catch (error) {
+            this.stop();
+            this.onError(error);
+          }
         });
+        const observe = () =>
+          observer.observe(container, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["class"],
+          });
+        this.observers.push(observer);
+        this.highlightAll(container);
+        observe();
+      }
     } catch (error) {
       this.stop();
       this.onError(error);
     }
+  }
+
+  private highlightAll(container: HTMLElement) {
+    // Forget code that was removed along with a replaced submission panel.
+    for (const code of this.decorations.keys())
+      if (!code.isConnected) this.decorations.delete(code);
+    container
+      .querySelectorAll<HTMLElement>(SELECTORS.submissionBlock)
+      .forEach((block) => this.highlight(block));
   }
 
   private highlight(block: HTMLElement) {

@@ -142,6 +142,52 @@ test("panel reinitialization and re-enabling preserve code and a single gutter",
   assert.equal(code.querySelectorAll(".line-numbers-rows > span").length, 1002);
 });
 
+test("highlights older submissions that PrairieLearn renders on demand", async () => {
+  const dom = createPage();
+  const { window } = dom;
+  const { document } = window;
+  const container = document.createElement("div");
+  container.className = "question-container";
+  container.innerHTML =
+    '<div id="submission-3"></div><div id="submission-2"></div>' +
+    '<div class="collapse"><div id="submission-1"></div></div>';
+  document.querySelector("#response-column").append(container);
+  const latest = preview(document);
+  container.querySelector("#submission-3").append(latest);
+  for (const id of [2, 1]) {
+    const pending = document.createElement("div");
+    pending.dataset.testid = "submission-block";
+    pending.textContent = "Loading...";
+    container.querySelector(`#submission-${id}`).append(pending);
+  }
+  loadBundle(window);
+  fireDOMContentLoaded(window);
+  toggle(window);
+  assert.ok(latest.querySelector(".token.keyword"));
+
+  for (const id of [2, 1]) {
+    // Expanding a pending submission replaces its whole panel, and the file
+    // preview then fills in the code after fetching it.
+    const panel = document.createElement("div");
+    panel.id = `submission-${id}`;
+    const block = preview(document, "answer.c", "", true);
+    panel.append(block);
+    container.querySelector(`#submission-${id}`).replaceWith(panel);
+    await tick();
+    const code = block.querySelector("code");
+    code.textContent = source;
+    block.querySelector("pre").classList.remove("d-none");
+    await tick();
+    assert.ok(code.querySelector(".token.keyword"), `submission ${id}`);
+    assert.equal(code.querySelectorAll(".line-numbers-rows").length, 1);
+    assert.equal(code.textContent, source);
+  }
+
+  toggle(window);
+  for (const code of container.querySelectorAll("code"))
+    assert.equal(code.children.length, 0);
+});
+
 test("preserves nonbreaking spaces inside highlighted tokens", () => {
   const { window, code } = start();
   const text = "int x;\r\n/* nonbreaking\u00a0space */\r\n";
