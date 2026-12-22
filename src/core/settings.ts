@@ -22,6 +22,11 @@ export const SETTING_DEFINITIONS = {
     label: "Open latest answer preview",
     help: "Expand and scroll to the newest submitted answer and a readable file preview.",
   },
+  bestSubmissionAlert: {
+    defaultValue: true,
+    label: "Alert when latest is not best",
+    help: "Show a dialog when an earlier submission has a higher auto-grading score.",
+  },
   scoreColors: {
     defaultValue: true,
     label: "Color rubric scores",

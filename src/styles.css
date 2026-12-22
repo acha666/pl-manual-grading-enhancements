@@ -96,8 +96,11 @@
   padding: 0.5rem 0.75rem;
 }
 
+/* Leave room for the page header above the menu, and scroll on short screens. */
 .plmge-options-menu {
+  max-height: max(12rem, calc(100vh - 18rem));
   min-width: 20rem;
+  overflow-y: auto;
 }
 
 .plmge-options-menu .form-check + .form-check {

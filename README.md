@@ -79,6 +79,19 @@ that long, the first one stays open at its normal preview height.
 Specified files, including `project.vlx` (a Velxio workspace snapshot), are
 never opened; the next file is used instead.
 
+### Alert when latest is not best
+
+Enabled by default. When an earlier submission has a higher auto-grading score
+than the latest one, a dialog shows both scores when the page loads. **View best
+submission** expands and scrolls to the earlier submission; **Stay on latest**
+closes the dialog. The most recent submission is used when several share the best
+score.
+
+A latest submission that was saved without grading or is not gradable also
+triggers the dialog if an earlier one scored above 0%. Nothing is shown while the
+latest auto-grading result is pending. The dialog is informational: it does not
+change which submission is graded or any score.
+
 ### Color rubric scores
 
 Enabled by default. Score fractions in rubric items and selected criterion headings

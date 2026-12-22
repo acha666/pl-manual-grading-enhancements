@@ -12,6 +12,7 @@ import { ShortcutManager } from "./shortcuts.js";
 import { FeedbackAttribution } from "./attribution.js";
 import { ViewOptions } from "./view-options.js";
 import { LatestAnswerPreview } from "./latest-answer-preview.js";
+import { BestSubmissionAlert } from "./best-submission-alert.js";
 import { ScoreColors } from "./score-colors.js";
 import { CodePreview } from "./code-preview.js";
 
@@ -26,6 +27,7 @@ export function startFeatures(contract: Contract, report: Report) {
   let shortcuts: ShortcutManager | null = null;
   let attribution: FeedbackAttribution | null = null;
   let latestAnswerPreview: LatestAnswerPreview | null = null;
+  let bestSubmissionAlert: BestSubmissionAlert | null = null;
   let scoreColors: ScoreColors | null = null;
   let codePreview: CodePreview | null = null;
 
@@ -92,6 +94,16 @@ export function startFeatures(contract: Contract, report: Report) {
     "Latest answer preview",
     () => new LatestAnswerPreview(() => settings.latestAnswerPreview),
   );
+  bestSubmissionAlert = runtime.mount(
+    "Best submission alert",
+    () =>
+      new BestSubmissionAlert(
+        () => settings.bestSubmissionAlert,
+        // A slow latest-answer preview must not scroll away from the best one.
+        () =>
+          runtime.run(latestAnswerPreview, (feature) => feature.stopWatching()),
+      ),
+  );
   codePreview = runtime.mount(
     "C code previews",
     () =>
@@ -114,6 +126,8 @@ export function startFeatures(contract: Contract, report: Report) {
       rubric?.setCollapseEnabled(settings.collapseCompleted);
     if (name === "latestAnswerPreview")
       runtime.run(latestAnswerPreview, (feature) => feature.sync());
+    if (name === "bestSubmissionAlert")
+      runtime.run(bestSubmissionAlert, (feature) => feature.sync());
     if (name === "scoreColors")
       runtime.run(scoreColors, (feature) => feature.sync());
     if (name === "codePreview")

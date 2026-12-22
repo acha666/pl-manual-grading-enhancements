@@ -74,6 +74,14 @@ instance. Preview styles belong in `styles.css`.
 the first one within `LONG_PREVIEW_LINES`. It closes only skipped previews that it
 opened, and scrolls to the submission card when the rendered answer has no files.
 
+`BestSubmissionAlert` compares the percentages in PL's `submission-status` badges,
+ignoring manual-grading badges, and shows a Bootstrap modal once per page load. It
+waits for any open Bootstrap modal to close. The dialog omits the `fade` class so
+that `hide()` completes synchronously during cleanup. PL replaces a collapsed
+submission card after fetching its content, so scrolling to the best submission
+resolves the card by ID until it is rendered or the grader interacts with the page. `core/submission-list.ts`
+provides the newest-first submission order shared with `LatestAnswerPreview`.
+
 ## Adding a feature
 
 1. Implement `Lifecycle` (`start()` / `stop()`) in `src/features/` and register it

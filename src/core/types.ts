@@ -16,9 +16,18 @@ export interface Lifecycle {
   stop(): void;
 }
 
+export interface BootstrapModal {
+  show(): void;
+  hide(): void;
+  dispose(): void;
+}
+
 declare global {
   interface Window {
-    bootstrap?: { Dropdown?: unknown };
+    bootstrap?: {
+      Dropdown?: unknown;
+      Modal?: new (element: Element) => BootstrapModal;
+    };
   }
   const __VERSION__: string;
 }

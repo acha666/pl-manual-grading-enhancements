@@ -101,7 +101,7 @@ test("complete manual grading workflow on the official Docker deployment", async
     await expect(grading.feedback).toHaveValue("");
 
     await grading.openOptions();
-    await expect(grading.menu.getByRole("checkbox")).toHaveCount(5);
+    await expect(grading.menu.getByRole("checkbox")).toHaveCount(6);
     await expect(grading.menu).toBeInViewport({ ratio: 1 });
     await page.getByRole("button", { name: "Manual grading options" }).click();
 

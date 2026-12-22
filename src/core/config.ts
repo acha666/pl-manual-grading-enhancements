@@ -26,6 +26,7 @@ export const SELECTORS = Object.freeze({
     'button[type="submit"][name="__action"][value="next_instance_question"]',
   submissionBlock: '[data-testid="submission-block"]',
   submissionBody: ".js-submission-body",
+  submissionStatus: '[data-testid="submission-status"]',
   filePreviewItem: ".js-file-preview-item",
   filePreviewCode: ".file-preview-container > pre > code",
 });

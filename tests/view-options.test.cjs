@@ -14,7 +14,7 @@ test("the view options menu is created from the Grading header contract", () => 
   const menu = document.querySelector(".plmge-options-menu");
 
   assert.ok(menu);
-  assert.equal(menu.querySelectorAll("input[data-setting]").length, 5);
+  assert.equal(menu.querySelectorAll("input[data-setting]").length, 6);
   assert.equal(
     menu.querySelector('[data-setting="appendGraderName"]').checked,
     true,
@@ -94,6 +94,7 @@ test("all options persist independently across page loads and retired or unknown
     collapseCompleted: true,
     appendGraderName: false,
     latestAnswerPreview: true,
+    bestSubmissionAlert: true,
     scoreColors: true,
     codePreview: false,
     unknownOption: true,
@@ -105,7 +106,7 @@ test("all options persist independently across page loads and retired or unknown
   fireDOMContentLoaded(dom.window);
   const menu = dom.window.document.querySelector(".plmge-options-menu");
   const inputs = [...menu.querySelectorAll("input[data-setting]")];
-  assert.equal(inputs.length, 5);
+  assert.equal(inputs.length, 6);
   assert.equal(menu.querySelector('[data-setting="splitScrolling"]'), null);
   for (const input of inputs) {
     assert.equal(input.checked, stored[input.dataset.setting]);

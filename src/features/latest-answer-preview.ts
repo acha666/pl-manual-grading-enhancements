@@ -4,6 +4,7 @@ import {
   SKIPPED_PREVIEW_FILES,
 } from "../core/config.js";
 import { lineCount } from "../core/dom.js";
+import { readSubmissions } from "../core/submission-list.js";
 import type { Lifecycle } from "../core/types.js";
 
 // Native previews reveal content (including empty files), or an alert, when
@@ -46,7 +47,8 @@ export class LatestAnswerPreview implements Lifecycle {
     this.initializedBlock = null;
   }
 
-  private stopWatching() {
+  /** Stops a pending scroll without changing the previews already opened. */
+  stopWatching() {
     this.previewObserver?.disconnect();
     this.previewObserver = null;
     this.cleanup?.();
@@ -66,17 +68,7 @@ export class LatestAnswerPreview implements Lifecycle {
   }
 
   private expandLatestPreview() {
-    const blocks = [
-      ...document.querySelectorAll<HTMLElement>(SELECTORS.submissionBlock),
-    ];
-    const numberedBlocks = blocks
-      .map((block) => ({ block, number: this.answerNumber(block) }))
-      .filter(({ number }) => number !== null)
-      .sort((a, b) => (b.number as number) - (a.number as number));
-    // Current PrairieLearn pages (as captured in the HAR) omit the answer
-    // number from the heading. The submission id is a useful fallback; when
-    // it is unavailable, the last block is newest in the rendered list.
-    const latest = numberedBlocks[0]?.block ?? blocks.at(-1);
+    const latest = readSubmissions()[0]?.block;
     if (!latest || latest.dataset.plmgeLatestPreviewInitialized) return;
 
     const body = latest.querySelector<HTMLElement>(SELECTORS.submissionBody);
@@ -227,18 +219,5 @@ export class LatestAnswerPreview implements Lifecycle {
       window.removeEventListener("load", update);
     };
     update();
-  }
-
-  private answerNumber(block: HTMLElement) {
-    const match = block
-      .querySelector("h2")
-      ?.textContent?.match(/submitted answer\s+(\d+)/i);
-    if (match) return Number(match[1]);
-
-    const submissionId = block.querySelector<HTMLElement>(
-      SELECTORS.submissionBody,
-    )?.dataset.submissionId;
-    const id = submissionId ?? block.id.match(/submission-(\d+)/)?.[1];
-    return id ? Number(id) : null;
   }
 }

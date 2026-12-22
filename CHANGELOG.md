@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add **Alert when latest is not best**: a dialog tells the grader when an earlier submission has a higher auto-grading score than the latest one, with a button to open it. Enabled by default.
+
 ## 3.3.7
 
 - Rubric item text is easier to read: paragraphs are spaced, and a dashed line separates grader notes from the explanation.
