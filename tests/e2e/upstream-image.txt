@@ -1,1 +1,1 @@
-prairielearn/prairielearn@sha256:a3d63cc428a9f39d60f8f10a1755285740ab21be309e07960fa2af886e35c4b0
+prairielearn/prairielearn@sha256:d758a56c2020fd78746d2508b3ec0d75feae8707c6a0ffcc7cde06fa4f151f50

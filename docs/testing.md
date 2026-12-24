@@ -75,8 +75,8 @@ Both E2E commands default to `tests/e2e/upstream-image.txt`;
 the saved state, then copy the tested repository digest from
 `test-results/deployment/image.json` into `tests/e2e/upstream-image.txt`.
 
-The current pin is `sha256:a3d63cc428a9f39d60f8f10a1755285740ab21be309e07960fa2af886e35c4b0`,
-the official image checked on 2026-10-06. It includes the React grading panel,
+The current pin is `sha256:d758a56c2020fd78746d2508b3ec0d75feae8707c6a0ffcc7cde06fa4f151f50`,
+the official `us-prod-live` image checked on 2026-12-22. It includes the React grading panel,
 native split panes ([#15927](https://github.com/PrairieLearn/PrairieLearn/pull/15927)),
 and dropdown clipping fixes ([#15931](https://github.com/PrairieLearn/PrairieLearn/pull/15931)).
 The saved database remains unchanged and is migrated by that image.
