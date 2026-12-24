@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.4.0
 
 - Add **Alert when latest is not best**, on by default: a dialog appears when an earlier submission scored higher than the latest one.
 - Highlight C/Arduino code in older submissions too.
